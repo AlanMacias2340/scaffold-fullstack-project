@@ -86,6 +86,39 @@ This is a fuller example of a backend/frontend/data project. It is a menu of com
 
 Do not create every entry just because it appears here. For example, a small application may not need application/domain layers, frontend state storage, fixtures, imports/exports, scripts, Dockerfiles, or deployment files. Keep production schema and migrations with the backend/database convention; use data/ for datasets such as seeds, fixtures, imports, or exports.
 
+## React + Vite + TypeScript libraries
+
+Use this section only when the user selects React, Vite, and TypeScript or the target frontend already uses them. For a client-rendered React frontend, start from Vite's maintained React + TypeScript template instead of hand-writing the build configuration:
+
+    npm create vite@latest frontend -- --template react-ts
+
+Use the package manager already chosen by the repository and keep its lockfile. Use compatible current package versions; do not copy fixed versions from this guide.
+
+### Core frontend packages
+
+- Runtime: react and react-dom.
+- Build and development: vite and one React plugin, normally @vitejs/plugin-react. Use the SWC React plugin only if the project selects it; do not install both.
+- Types and checking: typescript, @types/react, and @types/react-dom.
+
+The generated frontend should include the configuration and entry files expected by the Vite template, such as package.json, index.html, vite.config.ts, TypeScript configuration, src/main.tsx, and src/App.tsx. Keep the feature/shared folders from the example structure only when the app needs them.
+
+### Optional libraries
+
+Add these only when the requested application needs their capability:
+
+| Need | Library choice | Guidance |
+| --- | --- | --- |
+| URL-based pages in a client-side app | react-router | Add when the app has multiple navigable views and the chosen framework does not already provide routing. |
+| Fetching and caching server data | @tanstack/react-query | Use for shared asynchronous server state, caching, invalidation, and refetching. Keep server data out of a second global store. |
+| HTTP requests | Browser fetch by default; axios when justified | fetch needs no dependency. Add axios when the project needs an existing shared HTTP client convention or features such as configured instances and interceptors. |
+| Shared client-only state | React state/context first; zustand when needed | Add Zustand only when state is genuinely shared across distant features. Do not duplicate TanStack Query's server-state cache in it. |
+| Complex forms and schema validation | react-hook-form with zod, when useful | Keep simple forms lightweight; add form and schema libraries when validation or form state is substantial. |
+| Frontend tests | vitest and @testing-library/react | Add when the user requests test setup or the repository already has a test convention. Keep these in development dependencies. |
+
+If requirements include server rendering, static generation, or React Server Components, check whether a React framework fits better before choosing a Vite-only app. Honor an explicit user choice of Vite.
+
+Use the official guides for setup details: [Vite](https://vite.dev/guide/), [React with TypeScript](https://react.dev/learn/typescript), [React Router](https://reactrouter.com/start/declarative/installation), [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/overview), [Zustand](https://zustand.docs.pmnd.rs/learn/getting-started/introduction.html), [React Hook Form](https://react-hook-form.com/get-started), [Vitest](https://vitest.dev/guide/), and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/).
+
 ## Structure decisions
 
 - Follow the selected framework's conventions for source roots, tests, configuration, and build files. Do not force src/ folders, feature directories, or a particular casing style on a stack that uses another convention.

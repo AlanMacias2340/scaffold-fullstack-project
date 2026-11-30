@@ -2,7 +2,7 @@
 
 A portable Agent Skill for generating or adapting full-stack project folder structures with separate backend, frontend, and data areas.
 
-The skill is stack-neutral. It includes a detailed example project tree for backend, frontend, data, tests, and supporting areas, then instructs the agent to adapt that example to the target project's conventions rather than copy every folder.
+The skill is stack-neutral. It includes a detailed example project tree for backend, frontend, data, tests, and supporting areas, plus guidance on the core and optional libraries for React + Vite + TypeScript projects. Agents should adapt the examples to the target project's conventions rather than copy every folder or dependency.
 
 ## Contents
 
