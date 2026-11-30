@@ -20,26 +20,66 @@ Generate a clear folder structure for the requested application. Keep the guidan
 5. Create only the requested and useful directories or starter files. Do not overwrite existing files, add dependencies, or add empty generic folders to fill a template. Use .gitkeep only when an otherwise empty directory must be tracked by Git.
 6. After creating the structure, list the resulting paths and briefly explain the main areas. If the user asked only for a proposal, return the tree without modifying files.
 
-## Generic starting pattern
+## Example project structure
 
-Use this as a starting point, not a required template. Omit optional folders that do not fit the project, and adapt the internal layout to the framework.
+This is a fuller example of a backend/frontend/data project. It is a menu of common areas, not a required checklist. Include only the folders the application needs, and use the selected framework's conventions for naming and placement.
 
-    project/
+    project-root/
     ├── backend/
-    │   ├── src/                    # when idiomatic for the selected backend
-    │   └── tests/                  # when requested or already conventional
+    │   ├── src/
+    │   │   ├── api/                    # routes, controllers, or request handlers
+    │   │   ├── application/            # use cases and orchestration, when useful
+    │   │   ├── config/                 # application configuration
+    │   │   ├── database/               # database access and schema/migrations, when used
+    │   │   ├── domain/                 # domain models and rules, when useful
+    │   │   ├── infrastructure/         # external services and persistence adapters
+    │   │   └── shared/                 # backend-only shared code, when needed
+    │   ├── tests/
+    │   │   ├── unit/
+    │   │   └── integration/
+    │   ├── Dockerfile                  # when containerized
+    │   └── .env.example                # backend-specific placeholders, when needed
     ├── frontend/
-    │   ├── public/                 # when the client serves static assets
-    │   └── src/
-    │       ├── components/         # shared UI, when appropriate
-    │       └── features/           # feature-first organization, when appropriate
+    │   ├── public/                     # static files, when used
+    │   ├── src/
+    │   │   ├── api/                    # API client and request helpers
+    │   │   ├── assets/
+    │   │   ├── components/             # reusable UI
+    │   │   ├── contexts/               # framework-specific shared providers, when used
+    │   │   ├── features/
+    │   │   │   └── <feature-name>/
+    │   │   │       ├── components/
+    │   │   │       ├── hooks/
+    │   │   │       ├── pages/
+    │   │   │       └── services/
+    │   │   ├── hooks/
+    │   │   ├── layouts/
+    │   │   ├── routes/
+    │   │   ├── services/
+    │   │   ├── state/                  # stores, when the app needs them
+    │   │   ├── styles/
+    │   │   ├── types/
+    │   │   └── utils/
+    │   ├── tests/
+    │   ├── Dockerfile                  # when containerized
+    │   └── package.json                # only for JavaScript package managers
     ├── data/
-    │   ├── seeds/                  # when the project needs seed data
-    │   └── imports/                # when the project needs input datasets
-    ├── docs/                       # optional project documentation
-    ├── deploy/                     # optional deployment configuration
-    ├── README.md
-    └── .env.example                # only when configuration values are needed
+    │   ├── seeds/                      # initial records for development or setup
+    │   ├── fixtures/                   # sample data used by automated checks
+    │   ├── imports/                    # source files loaded into the application
+    │   └── exports/                    # generated or user-requested exports
+    ├── docs/
+    │   ├── architecture/
+    │   ├── data/
+    │   └── deployment/
+    ├── deploy/                         # deployment manifests and proxy configuration
+    ├── scripts/                        # repeatable project commands
+    ├── compose.yaml                    # local service orchestration, when used
+    ├── .env.example                    # placeholder settings, when needed
+    ├── .gitignore
+    └── README.md
+
+Do not create every entry just because it appears here. For example, a small application may not need application/domain layers, frontend state storage, fixtures, imports/exports, scripts, Dockerfiles, or deployment files. Keep production schema and migrations with the backend/database convention; use data/ for datasets such as seeds, fixtures, imports, or exports.
 
 ## Structure decisions
 
