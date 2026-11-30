@@ -112,12 +112,13 @@ Add these only when the requested application needs their capability:
 | Fetching and caching server data | @tanstack/react-query | Use for shared asynchronous server state, caching, invalidation, and refetching. Keep server data out of a second global store. |
 | HTTP requests | Browser fetch by default; axios when justified | fetch needs no dependency. Add axios when the project needs an existing shared HTTP client convention or features such as configured instances and interceptors. |
 | Shared client-only state | React state/context first; zustand when needed | Add Zustand only when state is genuinely shared across distant features. Do not duplicate TanStack Query's server-state cache in it. |
-| Complex forms and schema validation | react-hook-form with zod, when useful | Keep simple forms lightweight; add form and schema libraries when validation or form state is substantial. |
+| Complex form state | react-hook-form | Add for forms with substantial field state or validation; keep simple forms lightweight. Pair with a schema validator only when useful. |
+| Runtime schema validation | zod | Use for validating untrusted form data, API payloads, or configuration with TypeScript type inference. With React Hook Form, add @hookform/resolvers and use zodResolver. Client-side validation does not replace backend validation. |
 | Frontend tests | vitest and @testing-library/react | Add when the user requests test setup or the repository already has a test convention. Keep these in development dependencies. |
 
 If requirements include server rendering, static generation, or React Server Components, check whether a React framework fits better before choosing a Vite-only app. Honor an explicit user choice of Vite.
 
-Use the official guides for setup details: [Vite](https://vite.dev/guide/), [React with TypeScript](https://react.dev/learn/typescript), [React Router](https://reactrouter.com/start/declarative/installation), [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/overview), [Zustand](https://zustand.docs.pmnd.rs/learn/getting-started/introduction.html), [React Hook Form](https://react-hook-form.com/get-started), [Vitest](https://vitest.dev/guide/), and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/).
+Use the official guides for setup details: [Vite](https://vite.dev/guide/), [React with TypeScript](https://react.dev/learn/typescript), [React Router](https://reactrouter.com/start/declarative/installation), [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/overview), [Zustand](https://zustand.docs.pmnd.rs/learn/getting-started/introduction.html), [React Hook Form](https://react-hook-form.com/get-started), [Zod](https://zod.dev/), [Vitest](https://vitest.dev/guide/), and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/).
 
 ## Structure decisions
 
