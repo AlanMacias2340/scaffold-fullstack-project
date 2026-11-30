@@ -112,7 +112,9 @@ Add these only when the requested application needs their capability:
 | Fetching and caching server data | @tanstack/react-query | Use for shared asynchronous server state, caching, invalidation, and refetching. Keep server data out of a second global store. |
 | HTTP requests | Browser fetch by default; axios when justified | fetch needs no dependency. Add axios when the project needs an existing shared HTTP client convention or features such as configured instances and interceptors. |
 | Shared client-only state | React state/context first; zustand when needed | Add Zustand only when state is genuinely shared across distant features. Do not duplicate TanStack Query's server-state cache in it. |
-| Animated UI primitives | @animate-ui/react and motion | Add only when animated components are requested and the project uses compatible Radix UI, Base UI, or React Aria primitives. For shadcn/ui, Animate UI's CLI can swap primitive imports; inspect the project and use the CLI only for requested animation work. |
+| Utility CSS and theme tokens | Tailwind CSS | Use when utility-based styling fits the project. Set it up using the current Vite guide, define shared design tokens, and compose responsive and interaction states with utilities. Keep an existing styling system when the project already has one. |
+| Custom React animation | motion | Add for component transitions, gestures, scroll, or layout animation. Import from `motion/react`; use CSS transitions for simple effects that do not need an animation library. |
+| Animated UI primitives | @animate-ui/react and motion | Use when requested animations should be added to existing Radix UI, Base UI, or React Aria based components. Check current compatibility; for shadcn/ui, preview the CLI changes and animate only selected primitives. |
 | Editable React component foundation | shadcn/ui | Use when selected as the project's component system. It distributes editable component source into the repository; follow its current Vite setup and add only the components the app needs. |
 | Animated React components and effects | Magic UI | Optional companion to shadcn/ui, built with React, TypeScript, Tailwind CSS, and Motion. Add requested components individually and check their dependencies. |
 | Copy-in animated React components and backgrounds | React Bits | Use when the user wants a component from its catalog. Choose the TypeScript or JavaScript and CSS or Tailwind variant that matches the project; React Bits installs source code into the project, so inspect each component's dependencies and use the CLI only for a requested component. |
@@ -124,7 +126,37 @@ If requirements include server rendering, static generation, or React Server Com
 
 These component sources overlap. Select a base component approach from the user's request or the existing project, then add Animate UI, Magic UI, or React Bits only for requested components or effects. Do not install every option during a basic project scaffold.
 
-Use the official guides for setup details: [Vite](https://vite.dev/guide/), [React with TypeScript](https://react.dev/learn/typescript), [React Router](https://reactrouter.com/start/declarative/installation), [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/overview), [Zustand](https://zustand.docs.pmnd.rs/learn/getting-started/introduction.html), [React Hook Form](https://react-hook-form.com/get-started), [Zod](https://zod.dev/), [Animate UI](https://animate-ui.com/), [Animate UI installation](https://animate-ui.com/docs/installation), [React Bits](https://reactbits.dev/), [React Bits installation](https://reactbits.dev/get-started/installation), [shadcn/ui](https://ui.shadcn.com/docs), [shadcn/ui Vite setup](https://ui.shadcn.com/docs/installation/vite), [Magic UI](https://magicui.design/), [Magic UI installation](https://magicui.design/docs/installation), [Vitest](https://vitest.dev/guide/), and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/).
+### Frontend design and animation workflow
+
+Treat styling, component foundations, and animation as separate layers. Start with the project's existing choices; add libraries only for a requested capability.
+
+- **Tailwind CSS** styles layouts and states with utility classes. Set it up with the current Vite integration guide, establish shared theme tokens such as colors, typography, and radius, then reuse those tokens across pages and components.
+- **shadcn/ui** provides editable component source inside the project. Initialize it for the selected Vite setup, add only the components needed with its CLI, and customize the local source to match the design. Use it as the component foundation when the project has no existing one or the user selects it.
+- **Motion for React (`motion`)** handles custom transitions, gestures, scroll effects, and layout animation. Install it only when needed, import `motion` from `motion/react`, and add animation props to the specific elements that need motion. Prefer CSS transitions for simple hover or focus changes. For example:
+
+  ```tsx
+  import { motion } from "motion/react";
+
+  export function AnimatedButton() {
+    return (
+      <motion.button
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        whileHover={{ scale: 1.02 }}
+      >
+        Save
+      </motion.button>
+    );
+  }
+  ```
+
+- **Animate UI** adds motion to primitives used by existing components, including shadcn/ui setups. Check the project's primitive library and current version compatibility, install using its current guide, then preview one selected change (for example, `pnpm dlx @animate-ui/cli@latest animate accordion --dry-run`) before applying it. Avoid bulk-swapping every primitive without a requirement.
+- **Magic UI** provides ready-made animated React components and visual effects. Add the specific component through its shadcn registry, for example `pnpm dlx shadcn@latest add @magicui/globe`, then import and adapt the generated source to the project's theme.
+- **React Bits** provides copy-in components for animation, backgrounds, and interaction. Choose the TypeScript or JavaScript and Tailwind or CSS variant that matches the project, install one requested component through its CLI or copy its source, and add the dependencies listed for that component. For example, its CLI registry command can add a TypeScript/Tailwind variant: `pnpm dlx shadcn@latest add @react-bits/SplitText-TS-TW`.
+
+For a new frontend, configure styling and theme tokens first, choose one component foundation, and then add individual catalog components or custom Motion effects as needed. Review copied source, aliases, peer dependencies, and styling assumptions before using it. Keep keyboard focus and control behavior intact, and make sure nonessential movement respects the user's reduced-motion preference.
+
+Use the official guides for setup details: [Vite](https://vite.dev/guide/), [React with TypeScript](https://react.dev/learn/typescript), [React Router](https://reactrouter.com/start/declarative/installation), [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/overview), [Zustand](https://zustand.docs.pmnd.rs/learn/getting-started/introduction.html), [React Hook Form](https://react-hook-form.com/get-started), [Zod](https://zod.dev/), [Tailwind CSS with Vite](https://tailwindcss.com/docs/installation/using-vite), [Tailwind theme variables](https://tailwindcss.com/docs/theme), [Motion for React](https://motion.dev/docs/react), [Motion installation](https://motion.dev/docs/react-installation), [Animate UI](https://animate-ui.com/docs), [Animate UI installation](https://animate-ui.com/docs/installation), [React Bits](https://reactbits.dev/), [React Bits installation](https://reactbits.dev/get-started/installation), [shadcn/ui](https://ui.shadcn.com/docs), [shadcn/ui Vite setup](https://ui.shadcn.com/docs/installation/vite), [Magic UI](https://magicui.design/), [Magic UI installation](https://magicui.design/docs/installation), [Vitest](https://vitest.dev/guide/), and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/).
 
 ## Structure decisions
 
