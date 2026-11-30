@@ -27,12 +27,17 @@ This is a fuller example of a backend/frontend/data project. It is a menu of com
     project-root/
     ├── backend/
     │   ├── src/
-    │   │   ├── api/                    # routes, controllers, or request handlers
+    │   │   ├── api/
+    │   │   │   ├── routes/             # route definitions and URL-to-handler mapping
+    │   │   │   ├── controllers/         # optional request/response handlers
+    │   │   │   ├── middleware/
+    │   │   │   └── dto/                # API request and response shapes, when used
     │   │   ├── application/            # use cases and orchestration, when useful
     │   │   ├── config/                 # application configuration
-    │   │   ├── database/               # database access and schema/migrations, when used
     │   │   ├── domain/                 # domain models and rules, when useful
-    │   │   ├── infrastructure/         # external services and persistence adapters
+    │   │   ├── infrastructure/
+    │   │   │   ├── persistence/        # database access and adapters, when used
+    │   │   │   └── integrations/       # external service adapters, when used
     │   │   └── shared/                 # backend-only shared code, when needed
     │   ├── tests/
     │   │   ├── unit/
@@ -84,6 +89,7 @@ Do not create every entry just because it appears here. For example, a small app
 ## Structure decisions
 
 - Follow the selected framework's conventions for source roots, tests, configuration, and build files. Do not force src/ folders, feature directories, or a particular casing style on a stack that uses another convention.
+- In this example, put route definitions in backend/src/api/routes/. Put separate request handlers in backend/src/api/controllers/ or backend/src/api/handlers/ when the framework uses that split; combine routes and handlers when that is the framework's convention.
 - Keep API contracts and business logic with the backend. Keep UI components and screens with the frontend. Add a shared package only when multiple parts of the project genuinely need it.
 - Choose a clear location for the database schema or migrations based on the stack. Keep seed/sample datasets distinct from schema and application code when a separate data area is requested.
 - Add documentation, deployment, container, or development-support folders only when the project's requirements call for them.
