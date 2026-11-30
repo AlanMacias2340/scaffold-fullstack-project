@@ -5,64 +5,46 @@ description: Generate or adapt a full-stack project folder structure with separa
 
 # Scaffold Full-Stack Project
 
-Create a clear project layout for the requested application. When working in this repository, use the CEDI layout below as a reference. For another repository, inspect its stack and conventions first; do not copy CEDI-specific choices without a reason.
+Generate a clear folder structure for the requested application. Keep the guidance stack-neutral: do not inherit the technologies, architecture, or file conventions of the repository where this skill is stored unless the user asks for them.
 
 ## Workflow
 
-1. Inspect the target directory before changing it. Read applicable `AGENTS.md` files, the README, dependency manifests, and existing compose or deployment files. Identify whether the user wants a new project folder, an explanation of a proposed tree, or additions to the current project.
-2. Keep the user's requested root path and names. Preserve existing files and conventions. If the project already has a backend, frontend, or data directory, extend its current organization instead of creating a competing duplicate.
-3. Propose or create only the parts requested and useful for the selected stack. Do not add empty generic folders, starter code, dependencies, or configuration files just to fill out a template. Use `.gitkeep` only when an otherwise empty directory must be tracked by Git.
-4. Keep application schema definitions, seed/demo data, and instructions in distinct places. Never create real credentials or copy local secrets into generated files; use an example environment file with placeholder values when requested.
-5. After creating a layout, list the resulting paths and briefly explain the purpose of the main areas. If the user asked only for a proposal, return the tree without modifying files.
+1. Inspect the target directory before changing it. Read applicable AGENTS.md files, the README, dependency manifests, and existing build, compose, or deployment files. Determine whether the user wants a new project folder, a proposed tree, or changes to an existing project.
+2. Preserve the requested root path, names, and existing conventions. If backend, frontend, or data areas already exist, extend them instead of creating competing duplicates.
+3. Identify the selected stack from the repository or the user's request. For an empty project with no stack choice, keep the structure framework-neutral. Ask for a stack only when needed to create framework-specific files or code.
+4. Keep responsibilities clear:
+   - backend/ contains server-side application code, APIs, and business logic.
+   - frontend/ contains the user-facing client and its assets.
+   - data/ contains requested seed, sample, import, or export data. Keep these separate from production database schema or migration files according to the chosen stack's conventions.
+   - docs/, deploy/, scripts/, and similar areas are optional; include them only when useful or requested.
+5. Create only the requested and useful directories or starter files. Do not overwrite existing files, add dependencies, or add empty generic folders to fill a template. Use .gitkeep only when an otherwise empty directory must be tracked by Git.
+6. After creating the structure, list the resulting paths and briefly explain the main areas. If the user asked only for a proposal, return the tree without modifying files.
 
-## CEDI reference layout
+## Generic starting pattern
 
-This repository uses a root-level monorepo. A compact version of its layout is:
+Use this as a starting point, not a required template. Omit optional folders that do not fit the project, and adapt the internal layout to the framework.
 
-```text
-project/
-├── backend/
-│   ├── Api/                 # API contracts and shared API helpers
-│   ├── Database/            # PostgreSQL connections, canonical schema, initialization
-│   ├── Routes/              # HTTP endpoint mappings
-│   ├── Services/            # Domain and integration logic
-│   ├── Program.cs           # Application setup and dependency registration
-│   └── <application>.csproj
-├── frontend/
-│   ├── public/
-│   └── src/
-│       ├── api/             # Shared API client
-│       ├── components/      # Reusable UI
-│       ├── contexts/
-│       ├── features/<name>/ # Feature-first screens and feature components
-│       ├── hooks/
-│       ├── layouts/
-│       ├── query/
-│       ├── routes/
-│       ├── services/
-│       ├── stores/
-│       ├── styles/
-│       └── types/
-├── data/                    # Seed, demo, or import data
-├── docs/
-│   └── data/                # Data setup and loading instructions
-├── deploy/                  # Deployment-specific configuration, when needed
-├── dev/                     # Local development tools, when needed
-├── compose.yaml             # Local service orchestration, when used
-├── compose.dev.yaml         # Development overrides, when useful
-└── .env.example             # Placeholder configuration, never real secrets
-```
+    project/
+    ├── backend/
+    │   ├── src/                    # when idiomatic for the selected backend
+    │   └── tests/                  # when requested or already conventional
+    ├── frontend/
+    │   ├── public/                 # when the client serves static assets
+    │   └── src/
+    │       ├── components/         # shared UI, when appropriate
+    │       └── features/           # feature-first organization, when appropriate
+    ├── data/
+    │   ├── seeds/                  # when the project needs seed data
+    │   └── imports/                # when the project needs input datasets
+    ├── docs/                       # optional project documentation
+    ├── deploy/                     # optional deployment configuration
+    ├── README.md
+    └── .env.example                # only when configuration values are needed
 
-In this project, the backend is an ASP.NET Core .NET 8 minimal API. Endpoint mapping is grouped under `Routes/`, domain and integration logic under `Services/`, and database setup under `Database/`. PostgreSQL's canonical schema is `backend/Database/schema.sql`; it is embedded as a fresh-database baseline, and the initializer checks existing databases rather than applying schema migrations. Optional demo or seed SQL is in root `data/`, with loading instructions under `docs/data/`. MongoDB is an auxiliary store, not a replacement for the PostgreSQL schema.
+## Structure decisions
 
-The frontend is React with TypeScript and Vite. It separates shared code by responsibility and keeps application-specific screens under `src/features/<feature>/`. Keep that feature-first pattern when adding frontend areas here; create nested feature component folders only when they are needed.
-
-Compose, environment examples, Nginx configuration, and development utilities are optional root-level concerns. Include them when the target project uses those tools; do not assume every scaffold needs them.
-
-## Adaptation rules
-
-- Treat this tree as a reference, not a fixed template. For a different stack, use its existing source, test, and configuration conventions.
-- Choose one clear owner for each concern: backend API and business logic, frontend UI, database schema or migrations, and import/seed data.
-- Put database schema or migrations with backend/database code when that is the repository's convention; keep reusable or demo data in a separate `data/` area when requested.
-- Group backend endpoints and services in ways consistent with the framework. In CEDI, route mapping files are organized by endpoint area and platform-specific Android routes are nested under `Routes/routes_android/`.
-- Avoid creating test, scripts, shared-library, or deployment directories unless the project needs them or the user asks for them.
+- Follow the selected framework's conventions for source roots, tests, configuration, and build files. Do not force src/ folders, feature directories, or a particular casing style on a stack that uses another convention.
+- Keep API contracts and business logic with the backend. Keep UI components and screens with the frontend. Add a shared package only when multiple parts of the project genuinely need it.
+- Choose a clear location for the database schema or migrations based on the stack. Keep seed/sample datasets distinct from schema and application code when a separate data area is requested.
+- Add documentation, deployment, container, or development-support folders only when the project's requirements call for them.
+- Use placeholders rather than real credentials in example configuration files.
